@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Sakura Memory Garden</title>
+  <link rel="stylesheet" href="style-v23.css?v=23" />
+</head>
+<body>
+  <canvas id="world"></canvas>
+
+  <!-- Single dreamy entry gate to start bgm.mp3 cleanly -->
+  <div id="entryOverlay" class="entry-overlay">
+    <div class="entry-inner">
+      <div class="entry-glow"></div>
+      <h1 class="entry-title">Sakura Garden</h1>
+      <button id="enterBtn" class="enter-btn" type="button">Masuk</button>
+    </div>
+  </div>
+
+  <!-- Lightbox viewer when clicking any floating, grounded, or carried photo/video -->
+  <div id="lightbox" class="lightbox hidden">
+    <button id="lightboxClose" class="lightbox-close" type="button">×</button>
+    <div id="lightboxContent" class="lightbox-content"></div>
+  </div>
+
+  
+  <!-- Poetic letter modal delivered by the sakura fox -->
+  <div id="letterModal" class="letter-modal hidden">
+    <div class="letter-paper">
+      <button id="letterClose" class="letter-close" type="button">×</button>
+      <div class="letter-seal">✿</div>
+      <h2 id="letterTitle" class="letter-title"></h2>
+      <p id="letterBody" class="letter-body"></p>
+      <div id="letterSign" class="letter-sign"></div>
+    </div>
+  </div>
+
+    <div id="portalFlash" class="portal-flash"></div>
+
+  <!-- Minimal translucent thumbstick shown ONLY on touch/mobile devices after entering -->
+  <div id="mobileJoy" class="mobile-joy hidden" aria-hidden="true">
+    <div id="mobileJoyKnob" class="mobile-joy-knob"></div>
+  </div>
+
+  <audio id="bgmAudio" src="assets/bgm.mp3" loop preload="auto" crossorigin="anonymous"></audio>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="game-v23.js?v=23"></script>
+</body>
+</html>
